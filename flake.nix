@@ -10,7 +10,6 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
-    nixpkgs-2311.url = "github:nixos/nixpkgs/nixos-23.11";
 
     # LTS 15.6 (GHC 8.8.3)
     nixpkgs-2009.url = "github:nixos/nixpkgs/nixos-20.09";
@@ -22,12 +21,8 @@
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    hackage-mirror-tool = {
-      url = "github:commercialhaskell/hackage-mirror-tool";
-      flake = false;
-    };
   };
-  outputs = inputs@{ self, hackage-mirror-tool, ... }: {
+  outputs = inputs@{ self, ... }: {
     nixosModules.system-common = ./modules/system-common.nix;
     nixosModules.zettarepl-target = ./modules/zettarepl-target.nix;
     nixosModules.stackage-curator = ./stackage-builder/nixos-modules/stackage-curator.nix;
@@ -39,6 +34,7 @@
     nixosModules.service-watchdog = ./modules/service-watchdog.nix;
     nixosModules.ghc-perf-import = ./modules/ghc-perf-import.nix;
     nixosModules.get-haskellstack-org = ./stackage-builder/nixos-modules/get-haskellstack-org.nix;
+    nixosModules.hackage-mirror = ./stackage-builder/nixos-modules/hackage-mirror.nix;
 
 
     nixosModules.hf-cert-1 = {
@@ -49,52 +45,6 @@
         inputs.sops-nix.nixosModules.sops
         # haskell-certification module imported by deployment repo
       ];
-    };
-
-    ##
-    ## HACKAGE MIRROR
-    ##
-
-    # FIXME extract from flake.nix, as above
-
-    # Same as the other overlay, this is only exposed because it can be. It's
-    # just used to define the hackage-mirror-tool package.
-    overlays.hackage-mirror-tool =
-      let
-        myPackage = "hackage-mirror-tool";
-        hsOverlay = pkgs: self: super:
-          let
-            # FIXME: Remove this pin when amazonka releases a version higher than 2.0
-            # which has this change included:
-            # https://github.com/brendanhay/amazonka/pull/977
-            amazonkaRepo = {
-              url = "https://github.com/brendanhay/amazonka.git";
-              rev = "85e0289f8dc23c54b00f7f1a09845be7e032a1eb";
-            };
-          in {
-            amazonka-core = pkgs.haskell.lib.compose.overrideSrc
-              { src = "${builtins.fetchGit amazonkaRepo}/lib/amazonka-core"; }
-              super.amazonka-core;
-            # Jailbreak to get around my amazonka>2.0 failsafe
-            ${myPackage} = pkgs.haskell.lib.compose.doJailbreak
-              (self.callCabal2nix myPackage hackage-mirror-tool {});
-          };
-      in final: prev: {
-        myHaskellPackages = prev.haskellPackages.override {
-          overrides = hsOverlay final;
-        };
-      };
-    packages.x86_64-linux.hackage-mirror-tool =
-      let
-        myPkgs = import inputs.nixpkgs-2311 {
-          system = "x86_64-linux"; overlays = [ self.overlays.hackage-mirror-tool ];
-        };
-      in myPkgs.myHaskellPackages.hackage-mirror-tool;
-
-    # Make a service out of hackage-mirror-tool. It doesn't have a loop built
-    # in, which means we get to control it with systemd (which I appreciate).
-    nixosModules.hackage-mirror = import ./stackage-builder/nixos-modules/hackage-mirror.nix {
-      hackage-mirror-tool-app = self.packages.x86_64-linux.hackage-mirror-tool;
     };
 
     ##
