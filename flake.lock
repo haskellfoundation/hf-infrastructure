@@ -20,22 +20,6 @@
         "type": "github"
       }
     },
-    "hackage-mirror-tool": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1712157125,
-        "narHash": "sha256-OavioqZNfrayVJQgaANlhtCrTCqC1z9cJYMWRMuQwCU=",
-        "owner": "commercialhaskell",
-        "repo": "hackage-mirror-tool",
-        "rev": "aca12a2f66d8fe29012982e7cd95ea4283e02193",
-        "type": "github"
-      },
-      "original": {
-        "owner": "commercialhaskell",
-        "repo": "hackage-mirror-tool",
-        "type": "github"
-      }
-    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1796497007,
@@ -68,29 +52,11 @@
         "type": "github"
       }
     },
-    "nixpkgs-2311": {
-      "locked": {
-        "lastModified": 1720535198,
-        "narHash": "sha256-zwVvxrdIzralnSbcpghA92tWu2DV2lwv89xZc8MTrbg=",
-        "owner": "nixos",
-        "repo": "nixpkgs",
-        "rev": "205fd4226592cc83fd4c0885a3e4c9c400efabb5",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nixos",
-        "ref": "nixos-23.11",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
     "root": {
       "inputs": {
         "disko": "disko",
-        "hackage-mirror-tool": "hackage-mirror-tool",
         "nixpkgs": "nixpkgs",
         "nixpkgs-2009": "nixpkgs-2009",
-        "nixpkgs-2311": "nixpkgs-2311",
         "sops-nix": "sops-nix"
       }
     },

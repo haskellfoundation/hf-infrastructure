@@ -38,6 +38,11 @@ pkgs.testers.nixosTest {
           curatorPackage = pkgs.writeShellScriptBin "casa-curator" "exit 0";
         };
 
+        services.hackage-mirror = {
+          enable = true;
+          package = pkgs.writeShellScriptBin "hackage-mirror-tool" "exit 0";
+        };
+
         services.hackage-metadata-refresh = {
           enable = true;
           package = pkgs.writeShellScriptBin "all-cabal-tool" "exit 0";
