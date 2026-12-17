@@ -1185,7 +1185,7 @@
                       },
                       "spec": {
                         "editorMode": "code",
-                        "expr": "rate(node_network_receive_bytes_total{instance=~\"localhost:9100\",device=\"bond0\"}[$__rate_interval])",
+                        "expr": "(rate(node_network_receive_bytes_total{instance=~\"localhost:9100\",device=\"bond0\"}[$__rate_interval])) * 8",
                         "legendFormat": "bytes_recv/s",
                         "range": true
                       }
@@ -1206,7 +1206,7 @@
                       },
                       "spec": {
                         "editorMode": "code",
-                        "expr": "rate(node_network_transmit_bytes_total{instance=~\"localhost:9100\",device=\"bond0\"}[$__rate_interval])",
+                        "expr": "(rate(node_network_transmit_bytes_total{instance=~\"localhost:9100\",device=\"bond0\"}[$__rate_interval])) * 8",
                         "legendFormat": "bytes_sent/s",
                         "range": true
                       }
@@ -1240,7 +1240,7 @@
               },
               "fieldConfig": {
                 "defaults": {
-                  "unit": "Bps",
+                  "unit": "bps",
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
@@ -1709,7 +1709,7 @@
                       },
                       "spec": {
                         "editorMode": "code",
-                        "expr": "sum(rate(caddy_http_response_size_bytes_sum{job=\"caddy\"}[$__rate_interval]))",
+                        "expr": "(sum(rate(caddy_http_response_size_bytes_sum{job=\"caddy\"}[$__rate_interval]))) * 8",
                         "legendFormat": "web (Caddy)",
                         "range": true
                       }
@@ -1730,7 +1730,7 @@
                       },
                       "spec": {
                         "editorMode": "code",
-                        "expr": "rate(node_network_transmit_bytes_total{instance=\"localhost:9100\",device=\"bond0\"}[$__rate_interval]) - scalar(sum(rate(caddy_http_response_size_bytes_sum{job=\"caddy\"}[$__rate_interval])))",
+                        "expr": "(rate(node_network_transmit_bytes_total{instance=\"localhost:9100\",device=\"bond0\"}[$__rate_interval]) - scalar(sum(rate(caddy_http_response_size_bytes_sum{job=\"caddy\"}[$__rate_interval])))) * 8",
                         "legendFormat": "everything else",
                         "range": true
                       }
@@ -1764,7 +1764,7 @@
               },
               "fieldConfig": {
                 "defaults": {
-                  "unit": "Bps",
+                  "unit": "bps",
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
@@ -1844,7 +1844,7 @@
                       },
                       "spec": {
                         "editorMode": "code",
-                        "expr": "sum by (host) (rate(caddy_http_response_size_bytes_sum{job=\"caddy\"}[$__rate_interval]))",
+                        "expr": "(sum by (host) (rate(caddy_http_response_size_bytes_sum{job=\"caddy\"}[$__rate_interval]))) * 8",
                         "legendFormat": "{{host}}",
                         "range": true
                       }
@@ -1878,7 +1878,7 @@
               },
               "fieldConfig": {
                 "defaults": {
-                  "unit": "Bps",
+                  "unit": "bps",
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
