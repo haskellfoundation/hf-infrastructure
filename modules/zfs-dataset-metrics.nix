@@ -53,6 +53,8 @@ in
   # Collect ZFS per-dataset I/O stats every 15 seconds
   systemd.services.zfs-dataset-metrics = {
     description = "Collect ZFS per-dataset I/O metrics for Prometheus";
+    # See Note [Timer jobs and switches] (stackage-server.nix)
+    restartIfChanged = false;
     serviceConfig = {
       Type = "oneshot";
       ExecStart = zfsDatasetMetrics;

@@ -173,6 +173,12 @@ in {
     };
     systemd.services.${updateName} = {
       description = "Stackage server updater";
+      # Note [Timer jobs and switches]
+      # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      # A switch restarts changed units that are running and, for a oneshot,
+      # waits for it to exit. A timer's job picks up a new version at its
+      # next run, so the switch needn't wait.
+      restartIfChanged = false;
       serviceConfig = {
         User = updateName;
         WorkingDirectory = "~";

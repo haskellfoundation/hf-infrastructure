@@ -51,6 +51,8 @@ in {
 
     systemd.services."${name}-refresh" = {
       description = "Ask get-haskellstack-org to reload its redirects";
+      # See Note [Timer jobs and switches] (stackage-server.nix)
+      restartIfChanged = false;
       serviceConfig = {
         Type = "oneshot";
         DynamicUser = true;

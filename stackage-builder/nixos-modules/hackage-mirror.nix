@@ -42,6 +42,8 @@ in {
     };
     systemd.services.${name} = {
       description = "Stackage Hackage mirror updater";
+      # See Note [Timer jobs and switches] (stackage-server.nix)
+      restartIfChanged = false;
       serviceConfig = {
         User = name;
         LoadCredential = "creds:/run/secrets/${name}";

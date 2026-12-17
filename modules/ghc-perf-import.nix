@@ -57,6 +57,8 @@ in{
     };
     systemd.services.ghc-note-perf-import = {
       description = "Update ghc-perf metrics from perf notes";
+      # See Note [Timer jobs and switches] (stackage-server.nix)
+      restartIfChanged = false;
       preStart = ''
     if ! ${pkgs.sudo}/bin/sudo -upostgres ${pkgs.postgresql}/bin/psql -lqtA | grep -q "^${cfg.dbName}|"; then
       echo "Initializing schema..."
