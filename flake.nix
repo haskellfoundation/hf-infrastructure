@@ -9,7 +9,7 @@
   ];
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
 
     # LTS 15.6 (GHC 8.8.3)
     nixpkgs-2009.url = "github:nixos/nixpkgs/nixos-20.09";
