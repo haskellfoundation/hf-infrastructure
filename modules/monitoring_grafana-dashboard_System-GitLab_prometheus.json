@@ -796,7 +796,7 @@
                     ]
                   },
                   "color": {
-                    "mode": "palette-classic-by-name"
+                    "mode": "palette-classic"
                   },
                   "custom": {
                     "axisBorderShow": false,
@@ -932,7 +932,7 @@
                     ]
                   },
                   "color": {
-                    "mode": "palette-classic-by-name"
+                    "mode": "palette-classic"
                   },
                   "custom": {
                     "axisBorderShow": false,
@@ -1047,7 +1047,7 @@
                     ]
                   },
                   "color": {
-                    "mode": "palette-classic-by-name"
+                    "mode": "palette-classic"
                   },
                   "custom": {
                     "axisBorderShow": false,
@@ -1084,38 +1084,7 @@
                     }
                   }
                 },
-                "overrides": [
-                  {
-                    "matcher": {
-                      "id": "byName",
-                      "options": "uplink"
-                    },
-                    "properties": [
-                      {
-                        "id": "color",
-                        "value": {
-                          "mode": "fixed",
-                          "fixedColor": "orange"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "matcher": {
-                      "id": "byName",
-                      "options": "rack"
-                    },
-                    "properties": [
-                      {
-                        "id": "color",
-                        "value": {
-                          "mode": "fixed",
-                          "fixedColor": "blue"
-                        }
-                      }
-                    ]
-                  }
-                ]
+                "overrides": []
               }
             }
           }
@@ -1192,7 +1161,7 @@
                     ]
                   },
                   "color": {
-                    "mode": "palette-classic-by-name"
+                    "mode": "palette-classic"
                   },
                   "custom": {
                     "axisBorderShow": false,
