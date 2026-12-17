@@ -22,8 +22,19 @@ in
           ]; }
         ];
       }
-    ];
+    ] ++ lib.optional config.services.caddy.enable {
+      job_name = "caddy";
+      scrape_interval = "15s";
+      static_configs = [ { targets = [ "localhost:2019" ]; } ];
+    };
   };
+
+  # Request and byte counts per site, served on Caddy's admin endpoint.
+  services.caddy.globalConfig = lib.mkIf config.services.caddy.enable ''
+    metrics {
+      per_host
+    }
+  '';
 
   services.prometheus.exporters.node = {
     port = nodeExporterPort;

@@ -174,6 +174,12 @@ pkgs.testers.nixosTest {
     machine.succeed("systemctl cat prometheus-node-exporter")
     machine.succeed("systemctl cat zfs-dataset-metrics.timer")
 
+    # Caddy counts the request above under its site
+    machine.succeed(
+        "curl -sf http://localhost:2019/metrics"
+        " | grep 'caddy_http_response_size_bytes_count{.*host=\"www.stackage.org\"' > /dev/null"
+    )
+
     # Verify watchdog health check passes when service is up
     machine.succeed("systemctl start stackage-server-healthcheck")
 
