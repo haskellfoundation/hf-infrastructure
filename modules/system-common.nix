@@ -46,11 +46,11 @@
 
     services.fail2ban.enable = true;
     services.fwupd.enable = true;
-    services.journald.extraConfig =
+    services.journald.settings.Journal =
       let
         # Bump to 20%, a little bigger than the default 10%
         maxJournald = toString (config.hardware.systemMemory * 2 / 10);
-      in "SystemMaxSize=${maxJournald}";
+      in { SystemMaxSize = "${maxJournald}"; };
 
     services.openssh.enable = true;
     services.openssh.settings.PasswordAuthentication = false;
